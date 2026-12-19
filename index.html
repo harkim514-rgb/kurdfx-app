@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e13">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>KURDFX — GOLD AI PRO ULTRA</title>
+<style>
+:root{--bg:#0b0e13;--panel:#141a23;--panel2:#10151d;--line:#273140;--gold:#e2b64f;--muted:#9aa5b5;--green:#28c58a;--red:#f06470;--blue:#78a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#1d2735 0,#0b0e13 42%);color:#f5f7fb;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0e13ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:950;letter-spacing:2px;color:var(--gold);font-size:23px}.sub{font-size:10px;color:var(--muted);letter-spacing:1.5px}
+button,select{font:inherit}.chip,button{border:1px solid var(--line);background:#1a2230;color:#eaf0f8;border-radius:11px;padding:10px 13px}
+.chip{font-size:11px;color:var(--gold);border-color:#695629;background:#211d14}
+main{max-width:760px;margin:auto;padding:14px 14px 30px}.hero,.panel{background:linear-gradient(145deg,#171f2b,#121720);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px;box-shadow:0 10px 30px #0002}
+.heroTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.eyebrow,.label{font-size:11px;color:var(--muted);letter-spacing:.7px}.symbol{font-size:24px;font-weight:850;margin-top:6px}.gold{color:var(--gold)}.status{font-size:10px;color:#f3c86b;background:#302714;border:1px solid #665126;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.info{font-size:11px;color:var(--muted);line-height:1.7;margin:9px 0 0}
+.sectionHead{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 9px}.sectionHead h2{font-size:14px;margin:0}.tf{display:flex;gap:7px;overflow:auto;padding:2px 0 10px;scrollbar-width:none}.tf button{flex:0 0 auto;padding:9px 13px;font-size:12px}.tf button.active{border-color:var(--gold);color:var(--gold);background:#292315}
+.chart{height:370px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#10151d}.chart iframe{width:100%;height:100%;border:0}
+.signalGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.signal{border:1px solid #245a43;background:#14271f;border-radius:14px;padding:14px;text-align:center}.signal.sell{border-color:#63313a;background:#2a191d}.signal strong{font-size:21px;color:var(--green);display:block}.signal.sell strong{color:var(--red)}.signal small{color:var(--muted);font-size:10px;line-height:1.6}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.metric{background:var(--panel2);border:1px solid #202a37;border-radius:11px;padding:11px}.metric b{display:block;margin-top:6px;font-size:14px;direction:ltr;text-align:right}.metric .label{font-size:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.primary{background:linear-gradient(135deg,#d6a83d,#f1cf75);color:#15120a;border:0;font-weight:800}.secondary{background:#1b2431}.small{font-size:11px;padding:9px 11px}
+.config{display:grid;grid-template-columns:1fr 1fr;gap:9px}.config label{font-size:11px;color:var(--muted);display:block;margin-bottom:6px}.config select{width:100%;background:#10151d;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.notice{border:1px solid #5b4a25;background:#241f14;border-radius:12px;padding:12px;color:#e9d6a2;font-size:11px;line-height:1.7;margin-top:10px}
+footer{text-align:center;color:#687181;font-size:10px;padding:8px 15px 24px;line-height:1.7}
+@media(max-width:420px){.chart{height:330px}.symbol{font-size:21px}.hero,.panel{padding:13px}}
+
+/* ===== PC / full screen ===== */
+.colMain,.colSide{display:contents}
+.hbtns{display:flex;gap:8px;align-items:center}#fsBtn{display:none}
+@media(min-width:1024px){
+ html,body{height:100%}
+ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+ header{position:static;flex:none;padding:6px 8px}.brand{font-size:26px}.sub{font-size:11px}
+ #fsBtn{display:inline-block;font-size:16px;line-height:1;padding:9px 13px}
+ main{flex:1;min-height:0;width:100%;max-width:none;margin:0;padding:6px 6px 0;display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(400px,26vw,560px);grid-template-rows:auto minmax(0,1fr);column-gap:6px;row-gap:6px;align-items:stretch}
+ .hero{grid-column:1/-1;margin:0;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:24px}.heroTop{flex:none;gap:16px}.symbol{font-size:24px;margin-top:0}.info{flex:1;margin:0;font-size:12px}
+ .colMain{display:flex;flex-direction:column;min-height:0;min-width:0}
+ .colMain .sectionHead{margin:0 2px 4px}.colMain .tf{padding:0 0 6px;overflow:visible}.tf button{font-size:13px;padding:9px 16px}
+ .chart{flex:1;min-height:0;height:auto;position:relative}.chart iframe{position:absolute;inset:0;width:100%;height:100%}
+ .colSide{display:flex;flex-direction:column;min-height:0;min-width:0;overflow-y:auto;scrollbar-width:thin}.colSide .panel{margin-bottom:6px;flex:none}.colSide .panel:last-child{flex:1 0 auto}
+ .colSide .panel:first-child{margin-top:0!important}.colSide .panel:last-child{margin-bottom:0}
+ .signal strong{font-size:26px}.metric b{font-size:16px}.metrics{gap:10px}
+ button{cursor:pointer}button:hover{border-color:var(--gold)}
+ footer{flex:none;padding:3px 8px 4px;font-size:10px;line-height:1.3}
+}
+</style>
+</head>
+<body>
+<header><div><div class="brand">KURDFX</div><div class="sub">GOLD AI PRO</div></div><div class="hbtns"><button class="chip" id="fsBtn" type="button" title="Full screen">&#x26F6;</button><button class="chip" id="langBtn">English</button></div></header>
+<main>
+<section class="hero">
+ <div class="heroTop"><div><div class="eyebrow" data-ku="چاودێری بازاڕ" data-en="MARKET WATCH">چاودێری بازاڕ</div><div class="symbol">XAUUSD <span class="gold">· GOLD</span></div></div><span class="status" id="connectionStatus" data-ku="ئینجینی ناوخۆیی" data-en="Built-in engine">ئینجینی ناوخۆیی</span></div>
+ <p class="info" data-ku="چارتەکە لە TradingView ـەوە دێت. سیگناڵ لەسەر کەندڵی داخراوی زێڕ (EMA، MACD، RSI، ATR) لە ناو پەڕەکەدا دروست دەکرێت." data-en="Chart is supplied by TradingView. Signals are generated inside this page from closed gold candles (EMA, MACD, RSI, ATR).">چارتەکە لە TradingView ـەوە دێت. سیگناڵ لەسەر کەندڵی داخراوی زێڕ (EMA، MACD، RSI، ATR) لە ناو پەڕەکەدا دروست دەکرێت.</p>
+</section>
+<div class="colMain">
+<div class="sectionHead"><h2 data-ku="تایمفرەیم" data-en="TIMEFRAME">تایمفرەیم</h2><span class="label">XAUUSD</span></div>
+<div class="tf" id="tfs"><button data-tf="1">M1</button><button data-tf="5" class="active">M5</button><button data-tf="15">M15</button><button data-tf="30">M30</button><button data-tf="60">H1</button><button data-tf="240">H4</button></div>
+<section class="chart"><iframe id="tv" title="TradingView XAUUSD chart" src="https://www.tradingview.com/widgetembed/?frameElementId=tv_widget&symbol=OANDA%3AXAUUSD&interval=5&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=0c0e12&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1"></iframe></section>
+</div>
+<aside class="colSide">
+<section class="panel" style="margin-top:13px">
+ <div class="sectionHead" style="margin:0 0 11px"><h2 data-ku="سیگناڵی ڕاستەقینە" data-en="LIVE SIGNAL">سیگناڵی ڕاستەقینە</h2><span class="label" id="updatedAt">—</span></div>
+ <div class="signalGrid"><div class="signal"><strong>BUY</strong><small id="buyState" data-ku="هیچ سیگناڵێکی پشتڕاستکراو نییە" data-en="No verified signal">هیچ سیگناڵێکی پشتڕاستکراو نییە</small></div><div class="signal sell"><strong>SELL</strong><small id="sellState" data-ku="هیچ سیگناڵێکی پشتڕاستکراو نییە" data-en="No verified signal">هیچ سیگناڵێکی پشتڕاستکراو نییە</small></div></div>
+ <div class="metrics">
+  <div class="metric"><span class="label" data-ku="نرخی چوونەژوورەوە" data-en="ENTRY">نرخی چوونەژوورەوە</span><b id="entry">—</b></div>
+  <div class="metric"><span class="label" data-ku="وەستاندنی زیان" data-en="STOP LOSS">وەستاندنی زیان</span><b id="sl">—</b></div>
+  <div class="metric"><span class="label">TP1 / TP2</span><b id="tp12">— / —</b></div>
+  <div class="metric"><span class="label">TP3</span><b id="tp3">—</b></div>
+  <div class="metric"><span class="label" data-ku="Lot ی پێشنیارکراو" data-en="SUGGESTED LOT">Lot ی پێشنیارکراو</span><b id="lotSize">—</b></div>
+  <div class="metric"><span class="label" data-ku="مەترسی ($)" data-en="RISK ($)">مەترسی ($)</span><b id="riskUsd">—</b></div>
+ </div>
+ <div class="actions"><button class="primary small" id="enableAlerts" data-ku="چالاککردنی ئاگادارکردنەوە" data-en="Enable notifications">چالاککردنی ئاگادارکردنەوە</button><button class="secondary small" id="testSound" data-ku="تاقیکردنەوەی دەنگ" data-en="Test sound">تاقیکردنەوەی دەنگ</button><button class="secondary small" id="copySig" type="button" data-ku="کۆپیکردنی سیگناڵ" data-en="Copy signal">کۆپیکردنی سیگناڵ</button></div>
+ <p class="info" id="signalReason" data-ku="شیکارییەکە چاوەڕێ دەکات..." data-en="Analysis loading...">شیکارییەکە چاوەڕێ دەکات...</p>
+</section>
+<section class="panel">
+ <div class="sectionHead" style="margin:0 0 10px"><h2 data-ku="مێژووی سیگناڵەکان" data-en="SIGNAL HISTORY">مێژووی سیگناڵەکان</h2><button class="secondary small" id="clearHist" type="button" data-ku="سڕینەوە" data-en="Clear">سڕینەوە</button></div>
+ <div id="hist" style="margin:0">—</div>
+</section>
+<section class="panel">
+ <div class="sectionHead" style="margin:0 0 12px"><h2 class="gold" data-ku="ڕێکخستنی سیستەم" data-en="SYSTEM SETTINGS">ڕێکخستنی سیستەم</h2></div>
+ <div class="config">
+  <div><label data-ku="جۆری ئاگادارکردنەوە" data-en="Alert type">جۆری ئاگادارکردنەوە</label><select id="alertMode"><option value="both">BUY + SELL</option><option value="buy">BUY only</option><option value="sell">SELL only</option></select></div>
+  <div><label data-ku="ماوەی پشکنین" data-en="Check interval">ماوەی پشکنین</label><select id="pollRate"><option value="180000" selected>3 minutes</option><option value="300000">5 minutes</option><option value="600000">10 minutes</option></select></div>
+ </div>
+ <div class="config" style="margin-top:12px">
+  <div><label data-ku="هەستیاری سیگناڵ" data-en="Signal sensitivity" title="BUY and SELL use balanced scoring">هەستیاری سیگناڵ</label><select id="sens"><option value="strict" selected>Strict (fewer, stronger)</option><option value="normal">Normal</option><option value="loose">Loose (more signals)</option></select></div>
+  <div><label data-ku="کاتی سیگناڵ" data-en="Trading session">کاتی سیگناڵ</label><select id="sess"><option value="all">24 hours</option><option value="ln" selected>London + New York</option></select></div>
+  <div><label data-ku="دەنگ" data-en="Sound">دەنگ</label><select id="soundMode"><option value="on" selected>On</option><option value="off">Off</option></select></div>
+ </div>
+ <div class="config" style="margin-top:12px">
+  <div><label data-ku="باڵانسی هەژمار ($)" data-en="Account balance ($)">باڵانسی هەژمار ($)</label><input id="balance" type="number" inputmode="decimal" min="0" placeholder="1000" style="width:100%;background:#10151d;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;direction:ltr"></div>
+  <div><label data-ku="مەترسی هەر مامەڵەیەک (%)" data-en="Risk per trade (%)">مەترسی هەر مامەڵەیەک (%)</label><input id="riskPct" type="number" inputmode="decimal" min="0.1" max="5" step="0.1" placeholder="1" style="width:100%;background:#10151d;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;direction:ltr"></div>
+  <div><label data-ku="قەبارەی گرێبەستی ١ Lot (oz)" data-en="Contract size per 1 lot (oz)">قەبارەی گرێبەستی ١ Lot (oz)</label><input id="contractSize" type="number" inputmode="decimal" min="1" step="1" value="100" style="width:100%;background:#10151d;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;direction:ltr"></div>
+ </div>
+ <div class="config" style="margin-top:12px">
+  <div><label data-ku="زۆرترین دووری SL (دۆلاری نرخ) — بۆ 0.01 Lot نزیکەی هەمان $" data-en="Max SL distance (price $) — about the same $ at 0.01 lot">زۆرترین دووری SL (دۆلاری نرخ) — بۆ 0.01 Lot نزیکەی هەمان $</label><input id="maxSl" type="number" inputmode="decimal" min="2" step="0.5" value="10" style="width:100%;background:#10151d;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;direction:ltr"></div>
+ </div>
+ <div style="margin-top:12px">
+  <label class="label" for="tdKey" data-ku="کلیلی Twelve Data (بەخۆڕایی لە twelvedata.com)" data-en="Twelve Data key (free at twelvedata.com)">کلیلی Twelve Data (بەخۆڕایی لە twelvedata.com)</label>
+  <div style="display:flex;gap:8px;margin-top:6px"><input id="tdKey" type="password" autocomplete="off" spellcheck="false" placeholder="paste Twelve Data API key" style="flex:1;min-width:0;background:#10151d;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;direction:ltr"><button class="secondary small" id="toggleTd" type="button" data-ku="پیشاندان" data-en="Show">پیشاندان</button></div>
+  <button class="primary small" id="saveTd" type="button" style="margin-top:8px" data-ku="پاشەکەوتکردنی کلیل" data-en="Save key">پاشەکەوتکردنی کلیل</button>
+ </div>
+ <div style="margin-top:12px">
+  <label class="label" for="tgToken" data-ku="Telegram Bot Token" data-en="Telegram Bot Token">Telegram Bot Token</label>
+  <input id="tgToken" type="password" autocomplete="off" spellcheck="false" placeholder="123456789:ABC-DEF..." style="width:100%;margin-top:6px;background:#10151d;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;direction:ltr">
+  <label class="label" for="tgChat" style="display:block;margin-top:12px" data-ku="Chat ID (ژمارە یان @channel)" data-en="Chat ID (number or @channel)">Chat ID (ژمارە یان @channel)</label>
+  <input id="tgChat" type="text" autocomplete="off" spellcheck="false" placeholder="123456789" style="width:100%;margin-top:6px;background:#10151d;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;direction:ltr">
+  <p class="info" data-ku="١) لە تێلێگرام @BotFather بکەرەوە، /newbot بنووسە و Token وەربگرە. ٢) بۆتەکەی خۆت بکەرەوە و /start بنێرە. ٣) @userinfobot بکەرەوە تا Chat ID ـەکەت پیشان بدات. سیگناڵ تەنها کاتێک دەنێردرێت کە ئەم پەڕەیە لە وێبگەڕ کرابێتەوە." data-en="1) Open @BotFather in Telegram, send /newbot and copy the token. 2) Open your bot and send /start. 3) Open @userinfobot to get your Chat ID. Signals are sent only while this page is open in the browser.">١) لە تێلێگرام @BotFather بکەرەوە، /newbot بنووسە و Token وەربگرە. ٢) بۆتەکەی خۆت بکەرەوە و /start بنێرە. ٣) @userinfobot بکەرەوە تا Chat ID ـەکەت پیشان بدات. سیگناڵ تەنها کاتێک دەنێردرێت کە ئەم پەڕەیە لە وێبگەڕ کرابێتەوە.</p>
+  <button class="primary small" id="saveTg" type="button" style="margin-top:8px" data-ku="پاشەکەوتکردن و تاقیکردنەوە" data-en="Save and test">پاشەکەوتکردن و تاقیکردنەوە</button> <button class="secondary small" id="clearTg" type="button" style="margin-top:8px" data-ku="سڕینەوە" data-en="Clear">سڕینەوە</button>
+ </div>
+ <div style="margin-top:12px">
+  <label class="label" for="backendUrl" data-ku="لینکی Backend" data-en="Backend URL">لینکی Backend</label>
+  <input id="backendUrl" type="url" inputmode="url" placeholder="https://your-service.onrender.com" style="width:100%;margin-top:6px;background:#10151d;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;direction:ltr">
+  <label class="label" for="apiKey" style="display:block;margin-top:12px" data-ku="کلیلی API (Access Key)" data-en="API Key (access key)">کلیلی API (Access Key)</label>
+  <div style="display:flex;gap:8px;margin-top:6px"><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="paste your API key" style="flex:1;min-width:0;background:#10151d;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;direction:ltr"><button class="secondary small" id="toggleKey" type="button" data-ku="پیشاندان" data-en="Show">پیشاندان</button></div>
+  <p class="info" data-ku="تەنها کلیلی گەیشتن بۆ Backend ـی خۆت لێرە بنووسە، نەک کلیلی سەرەکی خزمەتگوزارییەکانی تر. ئەم کلیلە لە وێبگەڕەکەتدا پاشەکەوت دەکرێت." data-en="Enter only an access key for your own backend, not the master key of other services. It is stored in this browser.">تەنها کلیلی گەیشتن بۆ Backend ـی خۆت لێرە بنووسە، نەک کلیلی سەرەکی خزمەتگوزارییەکانی تر. ئەم کلیلە لە وێبگەڕەکەتدا پاشەکەوت دەکرێت.</p>
+  <button class="primary small" id="saveBackend" style="margin-top:8px" data-ku="پاشەکەوتکردن و پەیوەستبوون" data-en="Save and connect">پاشەکەوتکردن و پەیوەستبوون</button> <button class="secondary small" id="clearKey" type="button" style="margin-top:8px" data-ku="سڕینەوەی کلیل" data-en="Clear key">سڕینەوەی کلیل</button>
+ </div>
+<div class="notice" data-ku="نرخی XAU/USD لە Twelve Data وەردەگیرێت. پلانی بەخۆڕایی ٨٠٠ داواکاری لە ڕۆژێکدا هەیە، بۆیە پشکنین هەر ٣ خولەک جارێکە. پێش مامەڵە نرخ لە بڕۆکەرەکەت بپشکنە. Backend ـی خۆت ئارەزوومەندانەیە. ئەم ئینجینە شیکارییەکی indicator-based ـە، نەک مۆدێلی AIی ڕاهێنراو؛ بۆ پاراستنی API و Telegram token، Backend بەکاربهێنە." data-en="XAU/USD price data comes from Twelve Data. The free plan allows 800 requests/day, so checks run every 3 minutes. Check your broker price before trading. Your own backend is optional.">نرخی XAU/USD لە Twelve Data وەردەگیرێت. پلانی بەخۆڕایی ٨٠٠ داواکاری لە ڕۆژێکدا هەیە، بۆیە پشکنین هەر ٣ خولەک جارێکە. پێش مامەڵە نرخ لە بڕۆکەرەکەت بپشکنە. Backend ـی خۆت ئارەزوومەندانەیە. ئەم ئینجینە شیکارییەکی indicator-based ـە، نەک مۆدێلی AIی ڕاهێنراو؛ بۆ پاراستنی API و Telegram token، Backend بەکاربهێنە.</div>
+</section>
+</aside>
+</main>
+<footer>KURDFX · <span data-ku="تەنها بۆ زانیاری و تاقیکردنەوە. هیچ قازانجێک دڵنیا نییە؛ پێش مامەڵە مەترسی هەڵبسەنگێنە." data-en="For information and testing only. No profit is guaranteed; assess risk before trading.">تەنها بۆ زانیاری و تاقیکردنەوە. هیچ قازانجێک دڵنیا نییە؛ پێش مامەڵە مەترسی هەڵبسەنگێنە.</span></footer>
+<script>
+/* Configure this URL after deploying your secure signal backend. Expected GET /api/signal response:
+   { "status":"ok", "signal":"BUY"|"SELL"|"NONE", "timeframe":"M5",
+     "entry":..., "stop_loss":..., "tp1":..., "tp2":..., "tp3":..., "reason":"..." }
+*/
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)||"";}catch(e){return "";}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+let API_BASE_URL=store.get("kurdfx_backend_url").replace(/\/$/,"");
+function okUrl(u){try{const x=new URL(u);return x.protocol==="https:"&&x.hostname.indexOf(".")>0;}catch(e){return false;}}
+if(API_BASE_URL&&!okUrl(API_BASE_URL)){API_BASE_URL="";store.set("kurdfx_backend_url","");}
+let API_KEY=store.get("kurdfx_api_key");
+$("backendUrl").value=API_BASE_URL;
+$("apiKey").value=API_KEY;
+let lang="ku", lastSignalKey="", pollTimer=null, checkingSignal=false;
+function translate(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ku"?"rtl":"ltr";document.querySelectorAll("[data-ku]").forEach(el=>el.textContent=el.dataset[lang]);$("langBtn").textContent=lang==="ku"?"English":"کوردی";}
+$("langBtn").addEventListener("click",()=>{lang=lang==="ku"?"en":"ku";translate();});
+const tfButtons=[...document.querySelectorAll("[data-tf]")], frame=$("tv");
+tfButtons.forEach(btn=>btn.addEventListener("click",()=>{tfButtons.forEach(x=>x.classList.remove("active"));btn.classList.add("active");const tf=btn.dataset.tf;frame.src="https://www.tradingview.com/widgetembed/?frameElementId=tv_widget&symbol=OANDA%3AXAUUSD&interval="+tf+"&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=0c0e12&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1";}));
+function fmt(v){return v===undefined||v===null||v===""?"—":String(v);}
+function setSignal(data){
+ const s=(data.signal||"NONE").toUpperCase();
+ $("buyState").textContent=s==="BUY"?(lang==="ku"?"سیگناڵی BUY چالاکە":"BUY signal active")+(data.strength?" · "+data.strength+"%":""):(lang==="ku"?"چالاک نییە":"Inactive");
+ $("sellState").textContent=s==="SELL"?(lang==="ku"?"سیگناڵی SELL چالاکە":"SELL signal active")+(data.strength?" · "+data.strength+"%":""):(lang==="ku"?"چالاک نییە":"Inactive");
+ $("entry").textContent=fmt(data.entry)+(data.order&&data.order!=="MARKET"?" · "+data.order:"");$("sl").textContent=fmt(data.stop_loss);
+ $("tp12").textContent=fmt(data.tp1)+" / "+fmt(data.tp2);$("tp3").textContent=fmt(data.tp3);
+ $("signalReason").textContent=data.reason|| (lang==="ku"?"سیگناڵ لەلایەن Backend ـەوە نوێکرایەوە.":"Signal updated by backend.");
+ $("updatedAt").textContent=data.timestamp?new Date(data.timestamp).toLocaleTimeString() : new Date().toLocaleTimeString();
+ updateLot(data);lastSig=data;
+ const key=data.id||[s,data.timeframe,data.entry,data.stop_loss,data.tp1,data.tp2,data.tp3].join("|");
+ const mode=$("alertMode").value;
+ if(key!==lastSignalKey && lastSignalKey && ((s==="BUY"&&mode!=="sell")||(s==="SELL"&&mode!=="buy"))){notifySignal(s,data);playBeep();sendTelegram(s,data);}
+ if(s!=="NONE"){addHist(data,s,key);legRegister(s,data,key);}
+ lastSignalKey=key;
+}
+async function fetchTimed(url,options={},ms=12000){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
+ try{return await fetch(url,{...options,signal:controller.signal});}
+ catch(e){if(e.name==="AbortError")throw new Error(lang==="ku"?"کاتی داواکاری تەواو بوو (timeout)":"Request timed out");throw e;}
+ finally{clearTimeout(timer);}
+}
+async function checkSignal(){
+ if(checkingSignal)return;checkingSignal=true;
+ try{
+  if(!API_BASE_URL){await localSignal();return;}
+  const r=await fetchTimed(API_BASE_URL.replace(/\/$/,"")+"/api/signal",{cache:"no-store",headers:API_KEY?{"X-API-Key":API_KEY}:{}},12000);
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const data=await r.json();
+  if(data.status!=="ok"||!["BUY","SELL","NONE"].includes(String(data.signal||"").toUpperCase()))throw new Error("Invalid signal response");
+  if(data.timestamp){const stamp=Number(data.timestamp);if(!Number.isFinite(stamp)||Date.now()-stamp>86400000||stamp>Date.now()+300000)throw new Error("Stale or invalid signal timestamp");}
+  if(data.signal!=="NONE"&&![data.entry,data.stop_loss,data.tp1,data.tp2,data.tp3].every(v=>Number.isFinite(Number(v))))throw new Error("Incomplete trade levels");
+  data.signal=String(data.signal).toUpperCase();
+  $("connectionStatus").textContent=lang==="ku"?"پەیوەستە":"Connected";setSignal(data);
+ }catch(e){
+  if(TD_KEY){await localSignal();}
+  else{$("connectionStatus").textContent=lang==="ku"?"هەڵەی پەیوەندی":"Connection error";$("signalReason").textContent=(lang==="ku"?"نەتوانرا داتا وەربگیرێت: ":"Could not load signal: ")+e.message;}
+ }finally{checkingSignal=false;}
+}
+function notifySignal(s,data){if("Notification"in window&&Notification.permission==="granted"){new Notification("KURDFX · "+s,{body:"Entry: "+fmt(data.entry)+(data.order?" ("+data.order+")":"")+" | SL: "+fmt(data.stop_loss)});}}
+$("enableAlerts").addEventListener("click",async()=>{if(!("Notification"in window)){alert(lang==="ku"?"ئەم وێبگەڕە پشتگیری ئاگادارکردنەوە ناکات.":"Notifications are not supported.");return;}const p=await Notification.requestPermission();alert(p==="granted"?(lang==="ku"?"ئاگادارکردنەوە چالاک بوو.":"Notifications enabled."):(lang==="ku"?"مۆڵەت نەدرا.":"Permission not granted."));});
+function playBeep(force){if(!force&&$("soundMode").value==="off")return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(c.currentTime+.22);}catch(e){}}
+$("testSound").addEventListener("click",playBeep);
+function restartPolling(){if(pollTimer)clearInterval(pollTimer);checkSignal();pollTimer=setInterval(checkSignal,Number($("pollRate").value));}
+$("pollRate").addEventListener("change",restartPolling);$("alertMode").addEventListener("change",()=>{});
+$("saveBackend").addEventListener("click",()=>{
+ const value=$("backendUrl").value.trim().replace(/\/$/,"");
+ if(value && !okUrl(value)){alert(lang==="ku"?"لینکەکە دەبێت بە https:// دەست پێ بکات.":"URL must start with https://");return;}
+ API_BASE_URL=value;API_KEY=$("apiKey").value.trim();
+ store.set("kurdfx_backend_url",value);store.set("kurdfx_api_key",API_KEY);restartPolling();
+});
+$("toggleKey").addEventListener("click",()=>{const i=$("apiKey");i.type=i.type==="password"?"text":"password";});
+$("clearKey").addEventListener("click",()=>{API_KEY="";$("apiKey").value="";store.set("kurdfx_api_key","");restartPolling();});
+
+/* ===== Built-in signal engine (no backend needed) =====
+   Data: Twelve Data XAU/USD candles (free API key, entered in settings).
+   Signals use CLOSED candles only (no repainting). Indicators: EMA20/50/200, MACD, RSI14, ATR14. */
+const TF_MAP={"1":"1m","5":"5m","15":"15m","30":"30m","60":"1h","240":"4h"};
+const TF_NAME={"1":"M1","5":"M5","15":"M15","30":"M30","60":"H1","240":"H4"};
+const TD_IV={"1":"1min","5":"5min","15":"15min","30":"30min","60":"1h","240":"4h"};
+let TD_KEY=store.get("kurdfx_td_key");
+function ema(a,p){const k=2/(p+1),o=[];let e=a[0];for(let i=0;i<a.length;i++){e=i===0?a[0]:a[i]*k+e*(1-k);o.push(e);}return o;}
+function rsiCalc(c,p){p=p||14;let g=0,l=0;for(let i=1;i<=p;i++){const d=c[i]-c[i-1];if(d>=0)g+=d;else l-=d;}g/=p;l/=p;const o=new Array(p).fill(null);o.push(l===0?100:100-100/(1+g/l));for(let i=p+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(p-1)+Math.max(d,0))/p;l=(l*(p-1)+Math.max(-d,0))/p;o.push(l===0?100:100-100/(1+g/l));}return o;}
+function atrCalc(h,l,c,p){p=p||14;const tr=[h[0]-l[0]];for(let i=1;i<c.length;i++)tr.push(Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1])));let a=tr.slice(0,p).reduce((x,y)=>x+y,0)/p;const o=new Array(p-1).fill(null);o.push(a);for(let i=p;i<tr.length;i++){a=(a*(p-1)+tr[i])/p;o.push(a);}return o;}
+async function fetchKlines(tf){
+ if(!TD_KEY)throw new Error(lang==="ku"?"کلیلی Twelve Data بنووسە لە ڕێکخستنەکان":"Enter your Twelve Data key in settings");
+ const r=await fetchTimed("https://api.twelvedata.com/time_series?symbol=XAU/USD&interval="+TD_IV[tf]+"&outputsize=500&order=ASC&timezone=UTC&apikey="+encodeURIComponent(TD_KEY),{cache:"no-store"},12000);
+ if(!r.ok)throw new Error("HTTP "+r.status);
+ const d=await r.json();
+ if(d.status==="error"||!Array.isArray(d.values))throw new Error(d.message||"bad response");
+ const k=d.values.map(v=>[Date.parse(v.datetime.replace(" ","T")+"Z"),+v.open,+v.high,+v.low,+v.close]);
+ if(k.length<250)throw new Error("not enough data");
+ if(k.some(x=>!Number.isFinite(x[0])||x.slice(1).some(v=>!Number.isFinite(v))))throw new Error("invalid candle data");
+ for(let i=1;i<k.length;i++)if(k[i][0]<=k[i-1][0])throw new Error("candle order is invalid");
+ const closed=k[k.length-2],mins=Number(tf),maxAge=Math.max(12,mins*3.5)*60000;
+ if(!closed||Date.now()-closed[0]>maxAge)throw new Error(lang==="ku"?"داتای بازاڕ کۆنە؛ سیگناڵ وەستێنرا.":"Market data is stale; signal blocked.");
+ return k;
+}
+function adxCalc(h,l,c,p){p=p||14;const n=c.length,tr=[0],pd=[0],md=[0];
+ for(let i=1;i<n;i++){const up=h[i]-h[i-1],dn=l[i-1]-l[i];pd.push(up>dn&&up>0?up:0);md.push(dn>up&&dn>0?dn:0);tr.push(Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1])));}
+ let at=0,P=0,M=0;for(let i=1;i<=p;i++){at+=tr[i];P+=pd[i];M+=md[i];}
+ const dx=[];
+ for(let i=p;i<n;i++){if(i>p){at=at-at/p+tr[i];P=P-P/p+pd[i];M=M-M/p+md[i];}
+  const pdi=100*P/at,mdi=100*M/at;dx.push(100*Math.abs(pdi-mdi)/((pdi+mdi)||1));}
+ let a=dx.slice(0,p).reduce((x,y)=>x+y,0)/p;
+ for(let i=p;i<dx.length;i++)a=(a*(p-1)+dx[i])/p;
+ return a;}
+const HTF_IV={"1":"15min","5":"1h","15":"1h","30":"4h","60":"4h","240":"1day"};
+const htfCache={};
+async function getHtf(tf){
+ const c=htfCache[tf];if(c&&Date.now()-c.t<900000)return c.v;
+ try{
+  const r=await fetchTimed("https://api.twelvedata.com/time_series?symbol=XAU/USD&interval="+HTF_IV[tf]+"&outputsize=260&order=ASC&timezone=UTC&apikey="+encodeURIComponent(TD_KEY),{cache:"no-store"},12000);
+  const d=await r.json();if(d.status==="error"||!Array.isArray(d.values))throw new Error("htf");
+  const cl=d.values.slice(0,-1).map(v=>+v.close);if(cl.length<210)throw new Error("htf");
+  const n=cl.length-1,e50=ema(cl,50)[n],e200=ema(cl,200)[n];
+  const v=(e50>e200&&cl[n]>e50)?1:(e50<e200&&cl[n]<e50)?-1:0;
+  htfCache[tf]={t:Date.now(),v:v};return v;
+ }catch(e){return null;}
+}
+function getMaxSl(){const v=parseFloat(($("maxSl")||{}).value);return v>=2?v:10;}
+/* Swing (fractal) highs/lows on CLOSED candles: 2 candles each side. Most recent first. */
+function findSwings(h,l,n,k){
+ const hs=[],ls=[];
+ for(let i=n-k;i>=Math.max(k,n-80);i--){
+  let ph=true,pl=true;
+  for(let j=1;j<=k;j++){
+   if(!(h[i]>h[i-j]&&h[i]>=h[i+j]))ph=false;
+   if(!(l[i]<l[i-j]&&l[i]<=l[i+j]))pl=false;
+  }
+  if(ph)hs.push({i:i,v:h[i]});
+  if(pl)ls.push({i:i,v:l[i]});
+ }
+ return{hs:hs,ls:ls};
+}
+/* Entry = break of the last swing low (SELL) / swing high (BUY). SL = the opposite swing + buffer.
+   If SL is farther than maxSl dollars of price (0.01 lot ~ $1 per $1), the signal is rejected, never widened. */
+function buildLevels(s,live,h,l,n,A,maxSl){
+ const BUF=0.3,sw=findSwings(h,l,n,2),minRisk=Math.max(2.5,0.5*A);
+ const sell=s==="SELL";
+ let lvl=null;
+ if(sell){for(const x of sw.ls){if(x.v<=live+0.5){lvl=x;break;}}}
+ else{for(const x of sw.hs){if(x.v>=live-0.5){lvl=x;break;}}}
+ if(!lvl)return{reject:{ku:"ئاستی Swing ی ڕوون نییە بۆ داخلبوون.",en:"No clear swing level to enter on."}};
+ let entry=sell?lvl.v-BUF:lvl.v+BUF;
+ const gap=sell?live-entry:entry-live;
+ if(gap>Math.max(1.5*A,4))return{reject:{ku:"ئاستی داخلبوون ("+entry.toFixed(2)+") لە نرخی ئێستا زۆر دوورە.",en:"Entry level ("+entry.toFixed(2)+") is too far from the current price."}};
+ let order=sell?"SELL STOP":"BUY STOP";
+ if(gap<=0.2){order="MARKET";entry=live;}
+ let opp=null;
+ if(sell){for(const x of sw.hs){if(x.v>entry){opp=x.v;break;}}if(opp===null)opp=Math.max.apply(null,h.slice(-8));}
+ else{for(const x of sw.ls){if(x.v<entry){opp=x.v;break;}}if(opp===null)opp=Math.min.apply(null,l.slice(-8));}
+ let sl=sell?opp+BUF:opp-BUF;
+ let risk=Math.abs(sl-entry);
+ if(risk>maxSl)return{reject:{ku:"SL زۆر دوورە ("+risk.toFixed(2)+"$ لە سنووری "+maxSl.toFixed(2)+"$ زیاترە)؛ بەبێ مامەڵە چاوەڕێ بکە.",en:"SL too far ("+risk.toFixed(2)+"$ > limit "+maxSl.toFixed(2)+"$); wait."}};
+ if(risk<minRisk){risk=minRisk;sl=sell?entry+risk:entry-risk;}
+ return{order:order,entry:entry,sl:sl,risk:risk,idk:lvl.v.toFixed(2)+"|"+opp.toFixed(2),basis:sell?{ku:"شکاندنی دوایین نزمایی (Swing Low)؛ SL سەرووی دوایین بەرزایی",en:"break of last swing low; SL above last swing high"}:{ku:"شکاندنی دوایین بەرزایی (Swing High)؛ SL لە خوار دوایین نزمایی",en:"break of last swing high; SL below last swing low"}};
+}
+/* ===== Range filter + "max 3 signals per trend" ===== */
+function trendCheck(s,h,l,c,e20,n,A,sens){
+ const W=12,cfg=sens==="strict"?{er:0.35,cr:1,st:true}:(sens==="loose"?{er:0.22,cr:2,st:false}:{er:0.28,cr:2,st:true});
+ let path=0;for(let i=n-W+1;i<=n;i++)path+=Math.abs(c[i]-c[i-1]);
+ const er=path>0?Math.abs(c[n]-c[n-W])/path:0;
+ let cr=0;for(let i=n-9;i<=n;i++){if((c[i]-e20[i])*(c[i-1]-e20[i-1])<0)cr++;}
+ const span=Math.max.apply(null,h.slice(-W))-Math.min.apply(null,l.slice(-W));
+ if(er<cfg.er||cr>cfg.cr||span<2.5*A)return{ok:false,range:true,why:{
+  ku:"بازاڕ لە Range دایە (بەرزی و نزمی وەک یەکن و نرخ دەگەڕێتەوە · ER "+er.toFixed(2)+" · "+cr+" جار EMA20 بڕاوە)؛ سیگناڵ نادرێت.",
+  en:"Market is ranging (highs/lows overlap, price keeps returning · ER "+er.toFixed(2)+" · "+cr+" EMA20 crosses); no signal."}};
+ if(cfg.st){
+  const sw=findSwings(h,l,n,2);
+  const ok=sw.hs.length>=2&&sw.ls.length>=2&&(s==="SELL"?(sw.hs[0].v<sw.hs[1].v&&sw.ls[0].v<sw.ls[1].v):(sw.hs[0].v>sw.hs[1].v&&sw.ls[0].v>sw.ls[1].v));
+  if(!ok)return{ok:false,range:false,why:{
+   ku:s==="SELL"?"ڕەوتی داون بە ڕوونی نییە (پێویستە بەرزی و نزمییەکان هەمووی نزم ببنەوە)؛ چاوەڕێ بکە.":"ڕەوتی ئەپ بە ڕوونی نییە (پێویستە بەرزی و نزمییەکان هەمووی بەرز ببنەوە)؛ چاوەڕێ بکە.",
+   en:s==="SELL"?"No clean downtrend (need lower highs and lower lows); wait.":"No clean uptrend (need higher highs and higher lows); wait."}};
+ }
+ return{ok:true};
+}
+function legLoad(){try{return JSON.parse(store.get("kurdfx_leg")||"null");}catch(e){return null;}}
+/* Max 3 signals per trend leg (same direction, within 4h); 6 candles between signals; each new SELL must be at a lower level (BUY: higher), never on a bounce. */
+function legGate(s,id,entry,A,tf){
+ const g=legLoad();
+ if(!g||g.dir!==s||Date.now()-g.t>4*3600000||g.key===id)return null;
+ if(g.count>=3)return{ku:"٣ سیگناڵی ئەم ڕەوتە تەواو بوون؛ چاوەڕێی ڕەوتی نوێ بکە.",en:"3 signals of this trend already given; wait for a new trend."};
+ if(Date.now()-g.t<6*Number(tf)*60000)return{ku:"سیگناڵی پێشوو تازەیە؛ لانیکەم ٦ کەندڵ چاوەڕێ بکە.",en:"Previous signal is recent; wait at least 6 candles."};
+ const need=0.5*A;
+ if(s==="SELL"?entry>g.entry-need:entry<g.entry+need)return{ku:"نرخ هێشتا نەچووەتە ئاستی نوێ؛ ئەمە گەڕانەوەی نرخە نەک ڕەوتی نوێ.",en:"Price has not made a new "+(s==="SELL"?"low":"high")+"; this is a bounce, not a new leg."};
+ return null;
+}
+function legRegister(s,d,key){
+ const g=legLoad(),e=parseFloat(d.entry);
+ if(g&&g.key===key)return;
+ const same=g&&g.dir===s&&Date.now()-g.t<=4*3600000;
+ store.set("kurdfx_leg",JSON.stringify({dir:s,count:same?g.count+1:1,entry:e,t:Date.now(),key:key}));
+}
+function analyze(k,tf,htf){
+ const live=+k[k.length-1][4];
+ const cs=k.slice(0,-1);
+ const t=cs.map(x=>x[0]),h=cs.map(x=>+x[2]),l=cs.map(x=>+x[3]),c=cs.map(x=>+x[4]);
+ const n=c.length-1;
+ const e20=ema(c,20),e50=ema(c,50),e200=ema(c,200);
+ const e12=ema(c,12),e26=ema(c,26);
+ const macd=e12.map((v,i)=>v-e26[i]),sg=ema(macd,9),hist=macd.map((v,i)=>v-sg[i]);
+ const r=rsiCalc(c,14),a=atrCalc(h,l,c,14);
+ const A=a[n],R=r[n],ADX=adxCalc(h,l,c,14);
+
+ // Balanced BUY/SELL scoring: a neutral HTF must not increase the denominator.
+ let buy=0,sell=0,total=4;
+ if(e20[n]>e50[n])buy++;else if(e20[n]<e50[n])sell++;
+ if(c[n]>e200[n])buy++;else if(c[n]<e200[n])sell++;
+ if(hist[n]>0&&hist[n]>hist[n-1])buy++;else if(hist[n]<0&&hist[n]<hist[n-1])sell++;
+ if(R>50&&R<75)buy++;else if(R<50&&R>25)sell++;
+ if(htf===1){buy++;total++;}
+ else if(htf===-1){sell++;total++;}
+
+ const sens=$("sens").value;
+ const need=sens==="strict"?total:(sens==="loose"?total-2:total-1);
+ const stretched=Math.abs(c[n]-e20[n])>(sens==="strict"?2:sens==="loose"?3:2.5)*A;
+ const weak=ADX<(sens==="strict"?28:sens==="loose"?18:22);
+ const hr=new Date().getUTCHours();const offSes=$("sess").value==="ln"&&(hr<7||hr>=21);
+ let s="NONE";
+ if(!stretched&&!weak&&!offSes){
+   if(buy>=need&&buy>sell)s="BUY";
+   else if(sell>=need&&sell>buy)s="SELL";
+ }
+ const opposed=(s==="BUY"&&htf===-1)||(s==="SELL"&&htf===1);
+ if(opposed)s="NONE";
+ if(s==="SELL"&&htf!==-1)s="NONE";
+ if(s==="BUY"&&htf!==1)s="NONE";
+ let whyNot=null;
+ if(s!=="NONE"){const tc=trendCheck(s,h,l,c,e20,n,A,sens);if(!tc.ok){whyNot=tc.why;if(tc.range)store.set("kurdfx_leg","");s="NONE";}}
+
+ const ku=lang==="ku";
+ const p2=v=>(Math.round(v*100)/100).toFixed(2);
+ let reason=(ku?"نرخی ئێستا ":"Live price ")+p2(live)+" · "+TF_NAME[tf]+" · RSI "+R.toFixed(1)+" · ADX "+ADX.toFixed(1)+" · ATR "+A.toFixed(2)+". ";
+ if(s==="NONE"){
+   if(offSes)reason+=ku?"دەرەوەی کاتی لەندەن/نیویۆرکە؛ سیگناڵ نادرێت.":"Outside London/New York session; no signals.";
+   else if(opposed)reason+=ku?"ئاڕاستەی تایمفرەیمی گەورەتر دژی سیگناڵە؛ چاوەڕێ بکە.":"Higher timeframe trend opposes the setup; wait.";
+   else if(weak)reason+=ku?"هێزی ڕەوتی بازاڕ کەمە (ADX)؛ چاوەڕێ بکە.":"Trend strength is weak (low ADX); wait.";
+   else if(stretched)reason+=ku?"نرخ زۆر لە EMA20 دوورە؛ چاوەڕێی Pullback بکە.":"Price is extended from EMA20; wait for a pullback.";
+   else if(whyNot)reason+=ku?whyNot.ku:whyNot.en;
+   else reason+=(ku?"BUY ":"BUY ")+buy+"/"+total+" · "+(ku?"SELL ":"SELL ")+sell+"/"+total+(ku?"؛ هاوڕایی بەشی پێویست نییە.":"; neither side has enough confirmation.");
+ }else{
+   const score=s==="BUY"?buy:sell;
+   reason+=(ku?(s==="BUY"?"هاوڕایی BUY: ":"هاوڕایی SELL: "):(s+" agreement: "))+score+"/"+total;
+   if(htf===null)reason+=ku?" · تایمفرەیمی گەورە بەردەست نییە":" · higher timeframe unavailable";
+   else if(htf===0)reason+=ku?" · تایمفرەیمی گەورە بێلایەنە":" · higher timeframe is neutral";
+   else reason+=ku?" · تایمفرەیمی گەورە پشتگیری دەکات":" · higher timeframe confirms";
+ }
+ const out={status:"ok",signal:s,timeframe:TF_NAME[tf],reason:reason,timestamp:Date.now(),id:s+"|"+tf+"|"+t[n]};
+ if(s!=="NONE"){
+   const contract=Math.max(1,parseFloat($("contractSize").value)||100);
+   const L=buildLevels(s,live,h,l,n,A,getMaxSl());
+   const gt=L.reject?null:legGate(s,s+"|"+tf+"|"+L.idk,L.entry,A,tf);
+   const RJ=L.reject||gt;
+   if(RJ){
+     out.signal="NONE";s="NONE";
+     out.reason=reason+(ku?"سیگناڵ ڕەتکرایەوە: ":"Signal rejected: ")+(ku?RJ.ku:RJ.en);
+   }else{
+     const d=s==="BUY"?1:-1,R=L.risk;
+     out.strength=Math.round(100*(s==="BUY"?buy:sell)/total);
+     out.order=L.order;
+     out.entry=p2(L.entry);out.stop_loss=p2(L.sl);
+     out.tp1=p2(L.entry+d*1.5*R);out.tp2=p2(L.entry+d*2.5*R);out.tp3=p2(L.entry+d*3.5*R);
+     out.id=s+"|"+tf+"|"+L.idk;
+     const loss001=R*contract*0.01;
+     out.reason=reason+(ku
+       ?(L.order+" لە "+p2(L.entry)+" · "+L.basis.ku+" · دووری SL "+p2(R)+"$ · ئەگەر 0.01 Lot بێت زیانی SL نزیکەی $"+loss001.toFixed(2)+(L.order==="MARKET"?"":" · پێش داخلبوون چاوەڕێی شکاندنی ئاستەکە بکە؛ ئەگەر لە ٣ کەندڵ نەشکا سیگناڵەکە لابدە"))
+       :(L.order+" at "+p2(L.entry)+" · "+L.basis.en+" · SL distance "+p2(R)+"$ · at 0.01 lot the SL loss is about $"+loss001.toFixed(2)+(L.order==="MARKET"?"":" · wait for the level to break; cancel if not triggered within 3 candles")));
+   }
+ }
+ return out;
+}
+async function localSignal(){
+ const btn=document.querySelector("#tfs button.active");const tf=btn?btn.dataset.tf:"5";
+ try{const k=await fetchKlines(tf);const htf=await getHtf(tf);const d=analyze(k,tf,htf);
+  $("connectionStatus").textContent=lang==="ku"?"ئینجینی ناوخۆیی · پەیوەستە":"Built-in engine · live";
+  setSignal(d);}
+ catch(e){$("connectionStatus").textContent=lang==="ku"?"هەڵەی داتا":"Data error";
+  $("signalReason").textContent=(lang==="ku"?"نەتوانرا داتای نرخ وەربگیرێت: ":"Could not load price data: ")+e.message;}
+}
+tfButtons.forEach(btn=>btn.addEventListener("click",()=>{lastSignalKey="";checkSignal();}));
+$("tdKey").value=TD_KEY;
+$("toggleTd").addEventListener("click",()=>{const i=$("tdKey");i.type=i.type==="password"?"text":"password";});
+$("saveTd").addEventListener("click",()=>{TD_KEY=$("tdKey").value.trim();store.set("kurdfx_td_key",TD_KEY);lastSignalKey="";restartPolling();});
+
+
+/* ===== Extra tools: risk calculator, history, copy, saved settings ===== */
+let lastSig=null;
+function updateLot(d){
+ const bal=parseFloat($("balance").value),rk=parseFloat($("riskPct").value);
+ const e=parseFloat(d&&d.entry),sl=parseFloat(d&&d.stop_loss);
+ const contract=Math.max(1,parseFloat($("contractSize").value)||100);
+ if(!(bal>0&&rk>0&&rk<=5&&e>0&&sl>0&&e!==sl)){$("lotSize").textContent="—";$("riskUsd").textContent="—";return;}
+ const usd=bal*rk/100,dist=Math.abs(e-sl);
+ const lot=Math.floor((usd/(dist*contract))*100)/100;
+ $("lotSize").textContent=lot>=0.01?lot.toFixed(2):"<0.01";
+ $("riskUsd").textContent="$"+usd.toFixed(2);
+}
+function loadHist(){try{return JSON.parse(store.get("kurdfx_hist")||"[]");}catch(e){return [];}}
+function renderHist(){
+ const box=$("hist"),h=loadHist();box.textContent="";
+ if(!h.length){box.textContent="—";return;}
+ h.forEach(x=>{
+  const row=document.createElement("div");
+  row.style.cssText="direction:ltr;text-align:left;padding:7px 0;border-bottom:1px solid #202a37;font-size:12px;line-height:1.6";
+  const b=document.createElement("b");b.textContent=x.s;b.style.color=x.s==="BUY"?"var(--green)":"var(--red)";
+  row.appendChild(b);
+  row.appendChild(document.createTextNode(" "+x.tf+" · "+new Date(x.t).toLocaleString([],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})+" · E "+x.e+" · SL "+x.sl+" · TP1 "+x.tp));
+  box.appendChild(row);
+ });
+}
+function addHist(d,s,key){
+ const h=loadHist();if(h.some(x=>x.k===key))return;
+ h.unshift({k:key,t:Date.now(),s:s,tf:d.timeframe||"",e:fmt(d.entry),sl:fmt(d.stop_loss),tp:fmt(d.tp1)});
+ store.set("kurdfx_hist",JSON.stringify(h.slice(0,15)));renderHist();
+}
+$("clearHist").addEventListener("click",()=>{store.set("kurdfx_hist","[]");store.set("kurdfx_leg","");renderHist();});
+$("copySig").addEventListener("click",()=>{
+ const d=lastSig;
+ if(!d||!d.entry){alert(lang==="ku"?"هیچ سیگناڵێکی چالاک نییە.":"No active signal.");return;}
+ const txt="KURDFX · XAUUSD "+String(d.signal).toUpperCase()+" "+(d.timeframe||"")+"\nEntry: "+d.entry+(d.order?" ("+d.order+")":"")+"\nSL: "+d.stop_loss+"\nTP1: "+d.tp1+"\nTP2: "+d.tp2+"\nTP3: "+d.tp3;
+ const ok=()=>alert(lang==="ku"?"کۆپی کرا.":"Copied.");
+ const fb=()=>{const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");}catch(e){}t.remove();ok();};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fb);else fb();
+});
+[["sens","kurdfx_sens"],["sess","kurdfx_sess"],["soundMode","kurdfx_sound"],["balance","kurdfx_balance"],["riskPct","kurdfx_risk"],["contractSize","kurdfx_contract_size"],["maxSl","kurdfx_maxsl"]].forEach(p=>{
+ const id=p[0],k=p[1],el=$(id),v=store.get(k);
+ if(!el)return;
+ if(v)el.value=v;
+ if(id==="balance"||id==="riskPct"||id==="contractSize"){
+  el.addEventListener("input",()=>{store.set(k,el.value);updateLot(lastSig);});
+ }else el.addEventListener("change",()=>{store.set(k,el.value);if(id==="sens"||id==="sess"||id==="maxSl"){lastSignalKey="";checkSignal();}});
+});
+renderHist();
+
+/* ===== Telegram alerts (sent from this page while it is open) ===== */
+async function tgSend(text){
+ const tok=$("tgToken").value.trim(),chat=$("tgChat").value.trim();
+ if(!tok||!chat)return{ok:false,error:lang==="ku"?"Token و Chat ID بنووسە":"Enter token and chat ID"};
+ if(!/^\d+:[A-Za-z0-9_-]+$/.test(tok))return{ok:false,error:lang==="ku"?"فۆرماتی Token هەڵەیە":"Token format is wrong"};
+ try{
+  const r=await fetchTimed("https://api.telegram.org/bot"+tok+"/sendMessage",{method:"POST",body:new URLSearchParams({chat_id:chat,text:text})},10000);
+  const d=await r.json();
+  return d.ok?{ok:true}:{ok:false,error:d.description||("HTTP "+r.status)};
+ }catch(e){return{ok:false,error:e.message};}
+}
+function sendTelegram(s,d){
+ if(!$("tgToken").value.trim()||!$("tgChat").value.trim())return;
+ const txt=(s==="BUY"?"🟢 ":"🔴 ")+"KURDFX · XAUUSD "+s+" "+(d.timeframe||"")+(d.strength?" · "+d.strength+"%":"")+"\nEntry: "+fmt(d.entry)+(d.order?" ("+d.order+")":"")+"\nSL: "+fmt(d.stop_loss)+"\nTP1: "+fmt(d.tp1)+"\nTP2: "+fmt(d.tp2)+"\nTP3: "+fmt(d.tp3);
+ tgSend(txt);
+}
+$("tgToken").value=store.get("kurdfx_tg_token");
+$("tgChat").value=store.get("kurdfx_tg_chat");
+$("saveTg").addEventListener("click",async()=>{
+ store.set("kurdfx_tg_token",$("tgToken").value.trim());store.set("kurdfx_tg_chat",$("tgChat").value.trim());
+ const r=await tgSend("✅ KURDFX connected. Signals will arrive here.");
+ alert(r.ok?(lang==="ku"?"نامەی تاقیکردنەوە نێردرا.":"Test message sent."):((lang==="ku"?"نەنێردرا: ":"Failed: ")+r.error));
+});
+$("clearTg").addEventListener("click",()=>{$("tgToken").value="";$("tgChat").value="";store.set("kurdfx_tg_token","");store.set("kurdfx_tg_chat","");});
+
+restartPolling();
+</script>
+<script>
+(function(){var b=document.getElementById('fsBtn');if(!b)return;
+if(!document.fullscreenEnabled){b.style.display='none';return}
+b.addEventListener('click',function(){try{if(document.fullscreenElement){document.exitFullscreen()}else{document.documentElement.requestFullscreen()}}catch(e){}});
+document.addEventListener('fullscreenchange',function(){b.innerHTML=document.fullscreenElement?'&#x2715;':'&#x26F6;';b.title=document.fullscreenElement?'Exit full screen':'Full screen'});
+})();
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+</script>
+</body></html>
